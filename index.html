@@ -255,8 +255,9 @@ const escapeMessage=clean;
 function toggleTheme(){const dark=!document.body.classList.contains('dark-mode');document.body.classList.toggle('dark-mode',dark);document.documentElement.style.colorScheme=dark?'dark':'light';const b=$('themeToggle');b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');b.title=dark?'Switch to light mode':'Switch to dark mode';try{localStorage.setItem('skiro-theme',dark?'dark':'light')}catch(e){}}
 (function(){try{if(localStorage.getItem('skiro-theme')==='dark')toggleTheme()}catch(e){}})();
 function notice(message){const e=$('toast');e.textContent=message;e.classList.add('show');clearTimeout(window.toastTimeout);window.toastTimeout=setTimeout(()=>e.classList.remove('show'),2700)}
-const store=(k,value)=>{try{localStorage.setItem(k,JSON.stringify(value))}catch(e){}};
-const load=(k,fallback)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??fallback}catch(e){return fallback}};
+// Demo data stays in memory only: refreshing restores the original sample requests and projects.
+const store=(k,value)=>{};
+const load=(k,fallback)=>fallback;
 const pendingKey='skiro-demo-pending-v1',notificationsKey='skiro-demo-notifications-v1',applicantUpdatesKey='skiro-demo-applicant-updates-v1',createdKey='skiro-mvp-created-v1';
 let pendingRequests=load(pendingKey,{'2':{projectId:2,message:'Hi Leo! I really like your StudyCircle idea. I have some backend experience and would love to help with the first prototype.',date:'Example request',status:'Pending'}});
 if(!pendingRequests||typeof pendingRequests!=='object'||Array.isArray(pendingRequests))pendingRequests={};
